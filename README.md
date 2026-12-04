@@ -7,16 +7,7 @@
 
 | Nome completo | RM |
 |---|---|
-| _Nome do integrante 1_ | RM00000 |
-| _Nome do integrante 2_ | RM00000 |
-| _Nome do integrante 3_ | RM00000 |
-| _Nome do integrante 4_ | RM00000 |
-| _Nome do integrante 5_ | RM00000 |
-
-**Tutor(a):** _nome_ · **Coordenador(a):** _nome_
-
-### 🎥 Vídeo demonstrativo
-**Link (YouTube, não listado):** _cole aqui o link_
+| Fabio Tsuyoshi Makino  | RM575450 |
 
 ---
 
