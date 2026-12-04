@@ -1,0 +1,260 @@
+{
+  "versao": "20261203-221355",
+  "horizonte_h": 3,
+  "limiar_seca": 40.0,
+  "treino_ate": "2026-10-31 07:00:00",
+  "amostras_treino": 8796,
+  "amostras_teste": 2202,
+  "limpeza": {
+    "ciclos": 11016,
+    "fora_faixa_umidade": 0,
+    "ausentes_umidade": 229,
+    "fora_faixa_ph": 0,
+    "ausentes_ph": 224,
+    "fora_faixa_fosforo": 0,
+    "ausentes_fosforo": 219,
+    "fora_faixa_potassio": 0,
+    "ausentes_potassio": 224,
+    "ausentes_restantes_umidade": 0,
+    "status_leituras": {
+      "AUSENTE": 680,
+      "FORA_FAIXA": 216,
+      "OK": 43168
+    }
+  },
+  "correlacao_alvo_classificacao": {
+    "umidade": -0.628,
+    "delta_umid_1h": -0.144,
+    "delta_umid_3h": -0.185,
+    "hora_sin": -0.135,
+    "hora_cos": -0.148,
+    "ph": 0.04,
+    "fosforo": 0.035,
+    "potassio": 0.027,
+    "bomba_ligada_ant": 0.19,
+    "umidade_futura": -0.569
+  },
+  "atributos_classificacao": [
+    "umidade",
+    "delta_umid_1h",
+    "delta_umid_3h",
+    "hora_sin",
+    "hora_cos",
+    "bomba_ligada_ant"
+  ],
+  "atributos_regressao": [
+    "umidade",
+    "delta_umid_1h",
+    "delta_umid_3h",
+    "hora_sin",
+    "hora_cos",
+    "bomba_ligada_ant",
+    "irrigacao_prox_h"
+  ],
+  "proporcao_irrigar_treino": 0.2909276944065484,
+  "proporcao_irrigar_teste": 0.4064486830154405,
+  "cv_classificacao": {
+    "Baseline (classe majoritária)": {
+      "accuracy": [
+        0.652387448840382,
+        0.22466848101959383
+      ],
+      "f1": [
+        0.08026172300981461,
+        0.16052344601962923
+      ],
+      "balanced_accuracy": [
+        0.5,
+        0.0
+      ]
+    },
+    "Regressão Logística": {
+      "accuracy": [
+        0.9211459754433834,
+        0.03168072626710227
+      ],
+      "f1": [
+        0.8250017146414417,
+        0.0551333896509049
+      ],
+      "balanced_accuracy": [
+        0.8796596030382504,
+        0.03012782864003093
+      ]
+    },
+    "Árvore de Decisão": {
+      "accuracy": [
+        0.9218281036834923,
+        0.022547820945297774
+      ],
+      "f1": [
+        0.8220685882449391,
+        0.04808513194884492
+      ],
+      "balanced_accuracy": [
+        0.8767232818618405,
+        0.027421015267761258
+      ]
+    },
+    "Random Forest": {
+      "accuracy": [
+        0.9267394270122782,
+        0.02400703801035334
+      ],
+      "f1": [
+        0.8387362462934194,
+        0.036975955258504986
+      ],
+      "balanced_accuracy": [
+        0.888044960794768,
+        0.017823616342376208
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": [
+        0.9283765347885403,
+        0.023087798964590674
+      ],
+      "f1": [
+        0.8420123092309055,
+        0.03357531693222037
+      ],
+      "balanced_accuracy": [
+        0.8872797193803474,
+        0.01831080650814904
+      ]
+    }
+  },
+  "algoritmo_escolhido": "Gradient Boosting",
+  "ablacao_todos_atributos_rf": {
+    "accuracy": 0.9282401091405184,
+    "f1": 0.8412085060563992
+  },
+  "relatorio_teste": {
+    "Não irrigar": {
+      "precision": 0.9037313432835821,
+      "recall": 0.9265493496557001,
+      "f1-score": 0.9149981110691349,
+      "support": 1307.0
+    },
+    "Irrigar": {
+      "precision": 0.888631090487239,
+      "recall": 0.8558659217877095,
+      "f1-score": 0.8719408081957882,
+      "support": 895.0
+    },
+    "accuracy": 0.8978201634877384,
+    "macro avg": {
+      "precision": 0.8961812168854105,
+      "recall": 0.8912076357217048,
+      "f1-score": 0.8934694596324615,
+      "support": 2202.0
+    },
+    "weighted avg": {
+      "precision": 0.8975938654213081,
+      "recall": 0.8978201634877384,
+      "f1-score": 0.8974975270220662,
+      "support": 2202.0
+    }
+  },
+  "comparacao_teste": {
+    "Modelo (Gradient Boosting)": {
+      "acuracia": 0.8978201634877384,
+      "precisao": 0.888631090487239,
+      "recall": 0.8558659217877095,
+      "f1": 0.8719408081957882,
+      "matriz_confusao": [
+        [
+          1211,
+          96
+        ],
+        [
+          129,
+          766
+        ]
+      ]
+    },
+    "Regra fixa da Fase 2": {
+      "acuracia": 0.7356948228882834,
+      "precisao": 1.0,
+      "recall": 0.34972067039106147,
+      "f1": 0.5182119205298014,
+      "matriz_confusao": [
+        [
+          1307,
+          0
+        ],
+        [
+          582,
+          313
+        ]
+      ]
+    },
+    "Só umidade < 40% (sem pH/P/K)": {
+      "acuracia": 0.7806539509536785,
+      "precisao": 1.0,
+      "recall": 0.46033519553072627,
+      "f1": 0.630451415455241,
+      "matriz_confusao": [
+        [
+          1307,
+          0
+        ],
+        [
+          483,
+          412
+        ]
+      ]
+    }
+  },
+  "erros_regra_fase2": {
+    "antecipacao (umidade >= 40% agora, < 40% em até 3 h)": 483,
+    "bloqueio por pH/P/K com solo seco": 99
+  },
+  "por_talhao": {
+    "T1": {
+      "acuracia_modelo": 0.886,
+      "acuracia_regra": 0.741,
+      "recall_modelo": 0.835,
+      "recall_regra": 0.468
+    },
+    "T2": {
+      "acuracia_modelo": 0.905,
+      "acuracia_regra": 0.708,
+      "recall_modelo": 0.861,
+      "recall_regra": 0.277
+    },
+    "T3": {
+      "acuracia_modelo": 0.903,
+      "acuracia_regra": 0.757,
+      "recall_modelo": 0.88,
+      "recall_regra": 0.264
+    }
+  },
+  "importancias": {
+    "umidade": 0.8859,
+    "hora_cos": 0.0939,
+    "delta_umid_1h": 0.0097,
+    "delta_umid_3h": 0.0059,
+    "bomba_ligada_ant": 0.0029,
+    "hora_sin": 0.0018
+  },
+  "cv_regressao_rmse": {
+    "Ridge": [
+      6.36877033244966,
+      0.6694047344187568
+    ],
+    "Random Forest": [
+      7.050343175285795,
+      1.1046203772988568
+    ],
+    "HistGradientBoosting": [
+      7.017369699665243,
+      1.1204815191423583
+    ]
+  },
+  "regressor_escolhido": "Ridge",
+  "rmse_teste": 5.571792737393667,
+  "rmse_persistencia": 6.307217703828506,
+  "id_modelo_classificador": 1
+}
